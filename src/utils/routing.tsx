@@ -4,7 +4,7 @@ import Start from "../pages/Start";
 import Research from "../pages/Research";
 import Experience from "../pages/Experience";
 import Blog from "../pages/Blog";
-import Oscar from "../components/blogsPage/blogs/Oscar";
+import Oscar from "../pages/Oscar";
 
 export const router = createBrowserRouter([
   {

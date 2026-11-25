@@ -1,33 +1,23 @@
-import '../styles/footer.css'
-import { useTheme } from './ThemeContext';
-import { MdEmail } from "react-icons/md";
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { links } from "../data/content";
 
-function Footer() {
-  const { theme, } = useTheme();
+const items = [
+  { label: "GitHub", href: links.github },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "X (Twitter)", href: links.x },
+  { label: "Email", href: links.email },
+];
+
+export default function Footer() {
   return (
-    <div className={`horizontal-footer ${theme}`}>
-        <a href="https://github.com/ryanhuang8" target="_blank">
-            <div className="icon-text">
-                <FaGithub size={22}/>
-                <div className="text-by-icon">Github</div>
-            </div>
-        </a>
-        <a href="https://www.linkedin.com/in/ryanyukihuang/" target="_blank">
-            <div className="icon-text">
-                <FaLinkedin size={22}/>
-                <div className="text-by-icon">LinkedIn</div>
-            </div>
-        </a>
-        <a href="mailto: ryan_y_huang@brown.edu" target="_blank">
-            <div className="icon-text">
-                <MdEmail size={24}/>
-                <div className="text-by-icon">Email</div>
-            </div>
-        </a>
-            
-    </div>
-  )
+    <footer className="footer">
+      <span className="footer__mark">© {new Date().getFullYear()} Ryan Huang</span>
+      <div className="footer__links">
+        {items.map((item) => (
+          <a key={item.label} href={item.href} target="_blank" rel="noreferrer">
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </footer>
+  );
 }
-
-export default Footer

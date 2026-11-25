@@ -1,31 +1,27 @@
-import { useTheme } from "../components/ThemeContext";
-import BlogsIntro from "../components/blogsPage/BlogsIntro";
+import { Link } from "react-router-dom";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import { usePageMeta } from "../utils/usePageMeta";
+import { links } from "../data/content";
 
 function Blog() {
-  const { theme } = useTheme();
-  usePageMeta("Blog", "Technical blog posts and documentation by Ryan Huang.");
+  usePageMeta("Writing", "Technical blog posts and documentation by Ryan Huang.");
   return (
-    <div className={`container ${theme}`}>
-      <div className="column">
-        <BlogsIntro />
-        <div className={`blog-empty ${theme}`}>
-          <div className="blog-empty-title">Nothing published yet</div>
-          <div className="blog-empty-body">
-            I'm working on my first post. In the meantime, you can find my code
-            on{" "}
-            <a
-              href="https://github.com/ryanhuang8"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>{" "}
-            or take a look at my{" "}
-            <a href="/research">research</a>.
-          </div>
-        </div>
-      </div>
+    <div className="page">
+      <Header />
+      <main className="column">
+        <p className="eyebrow">3.0</p>
+        <h1 className="page__title">Writing</h1>
+        <p className="status">
+          Nothing published yet. I’m working on my first post. In the meantime, you can find my
+          code on{" "}
+          <a href={links.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>{" "}
+          or read my <Link to="/research">research</Link>.
+        </p>
+      </main>
+      <Footer />
     </div>
   );
 }

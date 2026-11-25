@@ -1,16 +1,16 @@
-import { Outlet } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import { ThemeProvider } from "../components/ThemeContext";
-import Footer from "../components/Footer";
 
 export default function Root() {
-    return (
-        <ThemeProvider>
-            <div>
-                <Navbar/>
-                <Outlet/>
-                <Footer/>
-            </div>
-        </ThemeProvider>
-    )
-  }
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return (
+    <ThemeProvider>
+      <Outlet />
+    </ThemeProvider>
+  );
+}

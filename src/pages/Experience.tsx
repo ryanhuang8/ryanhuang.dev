@@ -1,23 +1,26 @@
-import { useTheme } from '../components/ThemeContext'
-import Resume from '../../src/files/Ryan Huang Resume 2025.pdf'
-import { IoDocumentText } from 'react-icons/io5';
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Resume from "../files/Ryan Huang Resume 2025.pdf";
+import { usePageMeta } from "../utils/usePageMeta";
 
 function Experience() {
-  const { theme, } = useTheme();
-  // TODO: Fix experience page later, temporary code to add link to resume
+  usePageMeta("Experience", "Ryan Huang's resume.");
   return (
-    <div className={`container ${theme}`}>
-      <div style={{ marginTop: '60px' }}>
-        Experience
-        <a href={Resume} target="_blank">
-                  <div className="icon-text">
-                      <IoDocumentText size={24}/>
-                      <div className="text-by-icon">Resume</div>
-                  </div>
-        </a>
-      </div>
+    <div className="page">
+      <Header />
+      <main className="column">
+        <h1 className="page__title">Experience</h1>
+        <p className="lead">
+          Full history is on my{" "}
+          <a href={Resume} target="_blank" rel="noreferrer">
+            resume
+          </a>
+          .
+        </p>
+      </main>
+      <Footer />
     </div>
-  )
+  );
 }
 
-export default Experience
+export default Experience;
