@@ -1,9 +1,5 @@
 import memoTech from "../images/memotech.jpeg";
 import askEcho from "../images/AskEcho2.webp";
-import sacredSteve from "../images/SacredSteve.webp";
-import medChat from "../images/MedChat.png";
-import pathPerfect from "../images/pathperfect.webp";
-import gan from "../images/3dgan.png";
 import PLMESRA from "../files/SRA Poster Ryan Huang.pdf";
 import BURISE from "../files/BU_RISE_Poster2021.pptx.pdf";
 
@@ -44,40 +40,6 @@ export const projects: Project[] = [
     image: askEcho,
     tech: ["TypeScript", "FastAPI", "n8n"],
     links: [],
-  },
-  {
-    name: "Sacred Steve",
-    description: "Interactive 3D scene of Minecraft Steve in a holy cathedral, lit with crepuscular rays.",
-    image: sacredSteve,
-    tech: ["JavaScript", "Three.js"],
-    links: [
-      { label: "Live", href: "https://sacredsteve.netlify.app/" },
-      { label: "GitHub", href: "https://github.com/ryanhuang8/SacredSteve" },
-    ],
-  },
-  {
-    name: "MedChat",
-    description: "Doctor–patient app with checklist and chat functionality.",
-    image: medChat,
-    tech: ["Flutter", "Dart", "Firebase"],
-    links: [{ label: "GitHub", href: "https://github.com/ryanhuang8/MedChat" }],
-  },
-  {
-    name: "PathPerfect",
-    description: "Plans a scenic, round jogging path from your preferred distance.",
-    image: pathPerfect,
-    tech: ["JavaScript", "MongoDB"],
-    links: [
-      { label: "GitHub", href: "https://github.com/Eric-04/PathPerfect" },
-      { label: "Devpost", href: "https://devpost.com/software/pathperfect" },
-    ],
-  },
-  {
-    name: "Shape 3DGAN",
-    description: "A GAN trained to generate spheres following a given distribution of radii.",
-    image: gan,
-    tech: ["Python", "Jupyter"],
-    links: [{ label: "GitHub", href: "https://github.com/ryanhuang8/Shape_3DGAN" }],
   },
 ];
 
@@ -150,7 +112,6 @@ export const publications: Paper[] = [
     short: "Arthroscopy",
     link: "https://doi.org/10.1016/j.arthro.2024.12.009",
     category: "experimental",
-    featured: true,
   },
   {
     title: "Mass Spectrometry Analysis of the Human Brain Sphingolipidome",

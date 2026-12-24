@@ -1,186 +1,100 @@
-import { lazy, ReactNode, Suspense, useState } from "react";
-import { Link } from "react-router-dom";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import AsciiSkyline from "../components/AsciiSkyline";
 import { useTheme } from "../components/ThemeContext";
 import { usePageMeta } from "../utils/usePageMeta";
-import { Project, projects, publications } from "../data/content";
+import { links, publications } from "../data/content";
 
-const Organism = lazy(() => import("../components/Organism"));
+const contact = [
+  { label: "X", href: links.x },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "GitHub", href: links.github },
+  { label: "Scholar", href: links.scholar },
+];
 
-type BioLength = "default" | "long";
+const iconProps = {
+  width: 16,
+  height: 16,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.75,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
 
-function Arrow({ up = false }: { up?: boolean }) {
+function MoonIcon() {
   return (
-    <svg className="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-      {up ? (
-        <path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      ) : (
-        <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      )}
+    <svg {...iconProps}>
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
     </svg>
   );
 }
 
-function SectionLabel({ num, children }: { num: string; children: ReactNode }) {
+function SunIcon() {
   return (
-    <h2 className="label">
-      <span className="label__num">{num}</span>
-      {children}
-    </h2>
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
   );
 }
 
 function Start() {
-  const { theme } = useTheme();
   usePageMeta();
-  const [bio, setBio] = useState<BioLength>("default");
-  const [preview, setPreview] = useState<Project | null>(null);
+  const { theme, toggleTheme } = useTheme();
+
+  const featured = publications.filter((p) => p.featured);
 
   return (
-    <div className="split">
-      <div className="split__text">
-        <Header brand={false} />
+    <div className="page">
+      <main className="wrap">
+        <header className="top">
+          <h1 className="name">Ryan Huang</h1>
+          <button
+            className="quiet theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <MoonIcon /> : <SunIcon />}
+          </button>
+        </header>
 
-        <main className="home">
-          <h1 className="home__name">Ryan Huang</h1>
-          <p className="home__kicker">Computer Science · Brown University</p>
+        <ul className="list">
+          <li>Interested in healthcare, software engineering, &amp; AI agents</li>
+          <li>Accepted to Brown med school @ 17 (Brown PLME)</li>
+          <li>Prev: Google, Apple, &amp; Amazon Robotics</li>
+        </ul>
 
-          <section className="block" aria-label="Biography">
-            <div className="block__head">
-              <SectionLabel num="1.1">Bio</SectionLabel>
-              <div className="toggle" role="group" aria-label="Bio length">
-                {(["default", "long"] as BioLength[]).map((b) => (
-                  <button
-                    key={b}
-                    type="button"
-                    aria-pressed={bio === b}
-                    onClick={() => setBio(b)}
-                  >
-                    {b === "default" ? "Default" : "Long"}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="prose">
-              <p>
-                I study computer science at{" "}
-                <a href="https://www.brown.edu/" target="_blank" rel="noreferrer">
-                  Brown University
-                </a>
-                . I’m interested in software engineering and computer vision research.
-              </p>
-              <p>
-                Recently I worked on{" "}
-                <a href="https://dl.acm.org/doi/10.1145/3687922" target="_blank" rel="noreferrer">
-                  ParSEL
-                </a>
-                , language-driven shape editing published at SIGGRAPH Asia 2024. I also like
-                building things quickly, and a couple of them have won hackathons.
-              </p>
-              {bio === "long" && (
-                <>
-                  <p>
-                    Before computer science, I came up through biology: metabolomics, microbiome,
-                    and immunoassay work that turned into papers in microbiology and biochemistry
-                    journals. That background still shapes the problems I find interesting, from
-                    generative models of cell shapes to AI-assisted clinical diagnosis.
-                  </p>
-                  <p>
-                    On the language side, I built CafeLLM, a method for fine-grained semantic
-                    clustering with large language models, which received Best Paper Runner-Up at
-                    the GLOW workshop at IJCAI 2024.
-                  </p>
-                </>
-              )}
-            </div>
-          </section>
+        <h2 className="label">Selected research</h2>
+        <ul className="list">
+          {featured.map((p) => (
+            <li key={p.link}>
+              <a href={p.link} target="_blank" rel="noreferrer">
+                {p.title}
+              </a>{" "}
+              <span className="dim">{p.short}</span>
+            </li>
+          ))}
+        </ul>
 
-          <section className="block">
-            <SectionLabel num="1.2">Projects</SectionLabel>
-            <ul className="rows" onMouseLeave={() => setPreview(null)}>
-              {projects.map((p) => {
-                const href = p.links[0]?.href;
-                const inner = (
-                  <>
-                    <span className="row__main">
-                      <span className="row__title">{p.name}</span>
-                      <span className="row__desc">{p.description}</span>
-                    </span>
-                    <span className="row__meta">
-                      {p.award ? p.award.replace(/ Winner$/, "") : p.tech.slice(0, 2).join(" / ")}
-                    </span>
-                    {href ? <Arrow up /> : <span className="arrow-spacer" />}
-                  </>
-                );
-                return (
-                  <li key={p.name} onMouseEnter={() => setPreview(p)} onFocus={() => setPreview(p)}>
-                    {href ? (
-                      <a className="row" href={href} target="_blank" rel="noreferrer">
-                        {inner}
-                      </a>
-                    ) : (
-                      <div className="row" tabIndex={0}>
-                        {inner}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+        <hr />
 
-          <section className="block">
-            <div className="block__head">
-              <SectionLabel num="1.3">Selected research</SectionLabel>
-              <Link className="more" to="/research">
-                All {publications.length} <Arrow />
-              </Link>
-            </div>
-            <ul className="rows">
-              {publications
-                .filter((p) => p.featured)
-                .map((p) => (
-                  <li key={p.title}>
-                    <a className="row" href={p.link} target="_blank" rel="noreferrer">
-                      <span className="row__main">
-                        <span className="row__title">{p.title}</span>
-                      </span>
-                      <span className="row__meta">{p.short}</span>
-                      <Arrow up />
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </section>
-
-          <section className="block">
-            <SectionLabel num="1.4">Writing</SectionLabel>
-            <p className="note">
-              First post in progress. <Link to="/blogs">See writing</Link>
-            </p>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
-
-      <aside className="split__visual">
-        <Suspense fallback={null}>
-          <Organism theme={theme} />
-        </Suspense>
-        <figure className={`preview${preview ? " is-visible" : ""}`} aria-hidden="true">
-          {preview && (
-            <>
-              <img src={preview.image} alt="" />
-              <figcaption>
-                <span>FIG. 02 — {preview.name}</span>
-                <span>{preview.tech.join(" / ")}</span>
-              </figcaption>
-            </>
-          )}
-        </figure>
-      </aside>
+        <nav className="contact" aria-label="Contact">
+          <span>ryan_y_huang[at]brown[dot]edu</span>
+          <span className="contact__links">
+            {contact.map((c) => (
+              <a key={c.label} href={c.href} target="_blank" rel="noreferrer">
+                {c.label}
+              </a>
+            ))}
+          </span>
+        </nav>
+      </main>
+      <footer className="garden">
+        <AsciiSkyline />
+        <span className="garden__copy">© {new Date().getFullYear()} Ryan Huang</span>
+      </footer>
     </div>
   );
 }
