@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/assets/rh-Db9CYW-0.png" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍵</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ryan Huang</title>
     <meta name="description" content="Ryan Huang — Computer Science student at Brown University building software and computer vision projects." />
@@ -38,7 +38,23 @@
       }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
     <script>
+      (() => {
+        // Apply the saved theme before first paint to avoid a flash.
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
       (() => {
         const redirect = sessionStorage.redirect;
         delete sessionStorage.redirect;
@@ -47,8 +63,8 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DIIR_XCf.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BAlKZgsG.css">
+    <script type="module" crossorigin src="/assets/index-DI27aIU6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B0HF5LbF.css">
   </head>
   <body>
     <div id="root"></div>
